@@ -1,0 +1,84 @@
+/* Eleya's Family Arts – Semantic Dual-Theme Gallery Tokens */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f6f4ee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fdfcf9;
+  --bg-mat: #ece8df;
+  --bg-glass: rgba(246, 244, 238, 0.84);
+  --bg-overlay: rgba(21, 36, 45, 0.52);
+
+  --text-primary: #15242d;
+  --text-secondary: #475863;
+  --text-muted: #647480;
+  --text-on-accent: #f9f7f2;
+
+  --border-subtle: #e3ded3;
+  --border-strong: #c7c0b2;
+
+  --accent-primary: #1d323e;
+  --accent-primary-hover: #14242e;
+  --accent-gold: #b87318;
+  --accent-gold-bg: #fdf4e6;
+  --accent-terracotta: #b85835;
+  --accent-terracotta-bg: #fbeee9;
+  --accent-sage: #3f7363;
+  --accent-sage-bg: #eaf3f0;
+
+  --status-error: #b42318;
+  --status-error-bg: #fef3f2;
+  --status-warning: #b54708;
+  --status-warning-bg: #fffaeb;
+
+  --shadow-card: 0 1px 2px rgba(21, 36, 45, 0.04), 0 8px 24px -8px rgba(21, 36, 45, 0.06);
+  --shadow-spotlight: 0 20px 50px -12px rgba(21, 36, 45, 0.14);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0d1216;
+  --bg-surface: #141b21;
+  --bg-elevated: #1b242c;
+  --bg-mat: #192128;
+  --bg-glass: rgba(13, 18, 22, 0.84);
+  --bg-overlay: rgba(5, 8, 10, 0.72);
+
+  --text-primary: #f4f0e6;
+  --text-secondary: #aab4bc;
+  --text-muted: #7e8a94;
+  --text-on-accent: #10161b;
+
+  --border-subtle: #232e37;
+  --border-strong: #364552;
+
+  --accent-primary: #e4a548;
+  --accent-primary-hover: #eeb662;
+  --accent-gold: #eab45e;
+  --accent-gold-bg: rgba(228, 165, 72, 0.14);
+  --accent-terracotta: #e48462;
+  --accent-terracotta-bg: rgba(228, 132, 98, 0.15);
+  --accent-sage: #74b09d;
+  --accent-sage-bg: rgba(116, 176, 157, 0.14);
+
+  --status-error: #f97066;
+  --status-error-bg: rgba(249, 112, 102, 0.14);
+  --status-warning: #fdb022;
+  --status-warning-bg: rgba(253, 176, 34, 0.14);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+  --shadow-spotlight: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(228, 165, 72, 0.18);
+}
+
+:root[dir="ltr"] {
+  --font-display-active: "Cormorant Garamond", Georgia, serif;
+  --font-sans-active: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root[dir="rtl"] {
+  --font-display-active: "Amiri", "Cormorant Garamond", serif;
+  --font-sans-active: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+}

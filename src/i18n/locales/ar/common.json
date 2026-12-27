@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "name": "إلياس جاليري",
+    "short": "إلياس",
+    "tagline": "لوحات أصلية وأعمال فنية يدوية"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "shop": "المعرض",
+    "unique": "قطع فريدة 1 من 1",
+    "newArrivals": "وصل حديثاً",
+    "topRated": "الأعلى تقييماً",
+    "designPreview": "معاينة التصميم",
+    "cart": "السلة",
+    "favorites": "المفضلة",
+    "login": "تسجيل الدخول"
+  },
+  "controls": {
+    "lightMode": "الوضع الفاتح",
+    "darkMode": "الوضع الداكن",
+    "language": "English",
+    "switchToEn": "English (LTR)",
+    "switchToAr": "العربية (RTL)"
+  },
+  "badges": {
+    "unique": "قطعة فريدة 1 من 1",
+    "inStock": "متاح",
+    "outOfStock": "نفدت الكمية",
+    "giftWrap": "متاح تغليف هدايا"
+  },
+  "actions": {
+    "exploreCollection": "استكشف المجموعة",
+    "viewUnique": "اكتشف القطع الفريدة",
+    "addToCart": "أضف إلى السلة",
+    "added": "تمت الإضافة",
+    "quickView": "معاينة العمل",
+    "checkout": "إتمام الطلب"
+  }
+}

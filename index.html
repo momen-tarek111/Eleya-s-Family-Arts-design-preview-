@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F4EE" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Eleya's Family Arts | Fine Art &amp; Handcrafted Gallery</title>
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("eleyas-theme") || "system";
+          var resolvedTheme =
+            savedTheme === "dark" ||
+            (savedTheme === "system" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute("data-theme", resolvedTheme);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute("content", resolvedTheme === "dark" ? "#0D1216" : "#F6F4EE");
+          }
+
+          var savedLang = localStorage.getItem("eleyas-lang") || "en";
+          var lang = savedLang === "ar" ? "ar" : "en";
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        } catch (_e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

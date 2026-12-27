@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "name": "Eleya's Family Arts",
+    "short": "Eleya's",
+    "tagline": "Original Canvases & Handcrafted Artworks"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Gallery Shop",
+    "unique": "1 of 1 Unique",
+    "newArrivals": "New Arrivals",
+    "topRated": "Top Rated",
+    "designPreview": "Design Preview",
+    "cart": "Cart",
+    "favorites": "Favorites",
+    "login": "Sign In"
+  },
+  "controls": {
+    "lightMode": "Light Atelier",
+    "darkMode": "Dark Gallery",
+    "language": "العربية",
+    "switchToEn": "English (LTR)",
+    "switchToAr": "العربية (RTL)"
+  },
+  "badges": {
+    "unique": "1 of 1 Unique",
+    "inStock": "Available",
+    "outOfStock": "Sold Out",
+    "giftWrap": "Gift Wrapping Available"
+  },
+  "actions": {
+    "exploreCollection": "Explore the Collection",
+    "viewUnique": "Discover 1-of-1 Pieces",
+    "addToCart": "Add to Bag",
+    "added": "Added to Bag",
+    "quickView": "Inspect Artwork",
+    "checkout": "Proceed to Checkout"
+  }
+}
