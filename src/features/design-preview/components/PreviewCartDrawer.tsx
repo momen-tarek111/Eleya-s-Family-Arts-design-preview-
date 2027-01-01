@@ -1,10 +1,12 @@
-import { Clock, Gift, Minus, Plus, ShieldCheck, Trash2, X } from "lucide-react";
+import { Clock, Gift, MapPin, Minus, Plus, ShieldCheck, Trash2, X } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
+import { useState } from "react";
 
 import { Badge } from "../../../components/ui/Badge.js";
 import { Button } from "../../../components/ui/Button.js";
 import type { AppLanguage } from "../../../i18n/index.js";
 import { formatEgp } from "../../../lib/money.js";
+import { PREVIEW_SHIPPING_GOVERNORATES } from "../preview-data.js";
 
 export interface PreviewCartItem {
   key: string;
@@ -39,12 +41,19 @@ export function PreviewCartDrawer({
   onRemove,
 }: PreviewCartDrawerProps) {
   const isRtl = lang === "ar";
+  const [selectedGovCode, setSelectedGovCode] = useState<string>("CAIRO");
+
+  const activeGov =
+    PREVIEW_SHIPPING_GOVERNORATES.find((gov) => gov.code === selectedGovCode) ??
+    PREVIEW_SHIPPING_GOVERNORATES[0]!;
+
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const giftTotal = items.reduce(
     (sum, item) => sum + (item.giftWrappingSelected ? item.giftWrappingFee * item.quantity : 0),
     0,
   );
-  const total = subtotal + giftTotal;
+  const shippingFee = items.length > 0 ? activeGov.fee : 0;
+  const grandTotal = subtotal + giftTotal + shippingFee;
 
   return (
     <AnimatePresence>
@@ -71,12 +80,12 @@ export function PreviewCartDrawer({
             <div className="border-line-subtle flex items-center justify-between border-b px-5 py-4">
               <div>
                 <h2 className="font-display text-ink text-xl font-semibold">
-                  {isRtl ? "سلة المقتنيات" : "Your Gallery Bag"}
+                  {isRtl ? "سلة المقتنيات" : "Collector Bag"}
                 </h2>
                 <p className="text-ink-muted text-xs">
                   {isRtl
-                    ? "الأسعار وتغليف الهدايا تُحسب بدقة من الخادم"
-                    : "Prices & gift wrapping verified live by backend"}
+                    ? "تُحسب الأسعار والشحن وتغليف الهدايا من الخادم"
+                    : "Live pricing, shipping quote & gift-wrapping summary"}
                 </p>
               </div>
               <button
@@ -89,14 +98,16 @@ export function PreviewCartDrawer({
               </button>
             </div>
 
-            {/* 60-minute hold education banner */}
-            <div className="bg-gold-bg border-gold/25 text-ink mx-5 mt-4 flex items-start gap-2.5 rounded-xl border p-3 text-xs">
-              <Clock className="text-gold mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                {isRtl
-                  ? "يتم حجز المخزون والقطع الفريدة لمدة 60 دقيقة فور تأكيد الطلب لإتمام الدفع عبر XPay."
-                  : "Inventory & 1-of-1 pieces are reserved for 60 minutes upon checkout for XPay payment."}
-              </span>
+            {/* 60-minute reservation meter */}
+            <div className="bg-gold-bg border-gold/25 text-ink mx-5 mt-4 rounded-[3px] border p-3 text-xs">
+              <div className="flex items-start gap-2.5">
+                <Clock className="text-gold mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {isRtl
+                    ? "تُحجز الأعمال والقطع الفريدة لمدة 60 دقيقة عند إتمام الطلب للدفع الآمن عبر XPay."
+                    : "Artworks & 1-of-1 pieces are held for 60 minutes upon checkout for XPay settlement."}
+                </span>
+              </div>
             </div>
 
             <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
@@ -110,13 +121,13 @@ export function PreviewCartDrawer({
                 items.map((item) => (
                   <div
                     key={item.key}
-                    className="bg-surface border-line-subtle rounded-xl border p-3.5"
+                    className="bg-surface border-line-subtle rounded-[3px] border p-3.5"
                   >
                     <div className="flex gap-3">
                       <img
                         src={item.imageUrl}
                         alt={item.name[lang]}
-                        className="bg-mat h-20 w-16 shrink-0 rounded-lg object-cover"
+                        className="bg-mat border-line-subtle h-20 w-16 shrink-0 rounded-[2px] border object-cover p-0.5"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
@@ -138,7 +149,7 @@ export function PreviewCartDrawer({
                         )}
                         {item.isSinglePiece && (
                           <Badge tone="gold" className="mt-1">
-                            {isRtl ? "قطعة واحدة فقط" : "Max 1 (Unique Piece)"}
+                            {isRtl ? "قطعة واحدة فقط 1/1" : "Max 1 (Unique Piece)"}
                           </Badge>
                         )}
 
@@ -180,7 +191,7 @@ export function PreviewCartDrawer({
                           <Gift className="text-gold h-3.5 w-3.5" />
                           {isRtl
                             ? `تغليف هدايا فاخر (+${formatEgp(item.giftWrappingFee, lang)} / قطعة)`
-                            : `Gallery Gift Wrapping (+${formatEgp(item.giftWrappingFee, lang)} / unit)`}
+                            : `Museum Gift Presentation (+${formatEgp(item.giftWrappingFee, lang)} / unit)`}
                         </span>
                         <input
                           type="checkbox"
@@ -196,6 +207,31 @@ export function PreviewCartDrawer({
             </div>
 
             <div className="border-line-subtle bg-surface border-t p-5">
+              {/* Interactive Governorate Shipping Quote Preview */}
+              {items.length > 0 && (
+                <div className="border-line-subtle bg-canvas mb-4 flex items-center justify-between gap-3 rounded-[3px] border px-3 py-2">
+                  <label
+                    htmlFor="preview-gov-select"
+                    className="text-ink-secondary inline-flex items-center gap-1.5 text-xs font-medium"
+                  >
+                    <MapPin className="text-gold h-3.5 w-3.5 shrink-0" />
+                    <span>{isRtl ? "تقدير الشحن لـ:" : "Shipping to:"}</span>
+                  </label>
+                  <select
+                    id="preview-gov-select"
+                    value={selectedGovCode}
+                    onChange={(event) => setSelectedGovCode(event.target.value)}
+                    className="bg-surface border-line-strong text-ink cursor-pointer rounded-[3px] border px-2.5 py-1 text-xs font-medium"
+                  >
+                    {PREVIEW_SHIPPING_GOVERNORATES.map((gov) => (
+                      <option key={gov.code} value={gov.code}>
+                        {gov.name[lang]} ({formatEgp(gov.fee, lang)})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               <div className="space-y-1.5 text-sm">
                 <div className="text-ink-secondary flex justify-between">
                   <span>{isRtl ? "المجموع الفرعي" : "Subtotal"}</span>
@@ -205,15 +241,21 @@ export function PreviewCartDrawer({
                   <span>{isRtl ? "تغليف الهدايا" : "Gift Wrapping"}</span>
                   <span className="tabular-nums-isolate">{formatEgp(giftTotal, lang)}</span>
                 </div>
+                <div className="text-ink-secondary flex justify-between">
+                  <span>
+                    {isRtl ? `الشحن (${activeGov.name.ar})` : `Shipping (${activeGov.name.en})`}
+                  </span>
+                  <span className="tabular-nums-isolate">{formatEgp(shippingFee, lang)}</span>
+                </div>
                 <div className="text-ink border-line-subtle flex justify-between border-t pt-2 text-base font-bold">
                   <span>{isRtl ? "الإجمالي التقديري" : "Estimated Total"}</span>
-                  <span className="tabular-nums-isolate">{formatEgp(total, lang)}</span>
+                  <span className="tabular-nums-isolate">{formatEgp(grandTotal, lang)}</span>
                 </div>
               </div>
 
               <Button fullWidth size="lg" className="mt-4" disabled={items.length === 0}>
                 <ShieldCheck className="h-4 w-4" />
-                {isRtl ? "متابعة لإتمام الطلب والدفع" : "Proceed to Secure Checkout"}
+                {isRtl ? "إتمام الطلب والدفع عبر XPay" : "Proceed to XPay Checkout"}
               </Button>
             </div>
           </m.aside>

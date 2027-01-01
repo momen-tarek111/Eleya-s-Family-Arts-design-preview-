@@ -1,3 +1,5 @@
+export type PreviewFilterKey = "all" | "unique" | "paintings" | "ceramics";
+
 export interface PreviewVariant {
   id: string;
   color: { en: string; ar: string; code: string };
@@ -8,8 +10,11 @@ export interface PreviewVariant {
 
 export interface PreviewArtwork {
   id: string;
+  plateNumber: string;
+  filterKey: Exclude<PreviewFilterKey, "all">;
   name: { en: string; ar: string };
   category: { en: string; ar: string };
+  medium: { en: string; ar: string };
   description: { en: string; ar: string };
   dimensions: string;
   imageUrl: string;
@@ -26,12 +31,40 @@ export interface PreviewArtwork {
 
 export const PREVIEW_ARTWORKS: PreviewArtwork[] = [
   {
+    id: "art-unique",
+    plateNumber: "01",
+    filterKey: "unique",
+    name: { en: "Nocturnal Nile Gold (1/1)", ar: "ذهب النيل الليلي (قطعة وحيدة)" },
+    category: { en: "Collector Originals", ar: "مقتنيات نادرة" },
+    medium: {
+      en: "24k Gold Leaf & Prussian Oil on Linen",
+      ar: "ورق ذهب وألوان زيتية على كتان بلجيكي",
+    },
+    description: {
+      en: "A singular monumental canvas balancing midnight Prussian stillness against hand-gilded ochre light. Accompanied by signed gallery provenance.",
+      ar: "لوحة أصلية وحيدة توازن بين هدوء الأزرق البروسي الليلي وبريق الأوكر المذهّب يدوياً، مرفقة بشهادة أصالة موقعة من المعرض.",
+    },
+    dimensions: "100 × 130 cm",
+    imageUrl:
+      "https://images.unsplash.com/photo-1577720580479-7d839d829c73?auto=format&fit=crop&w=1100&q=85",
+    price: 5400,
+    finalPrice: 5400,
+    isSinglePiece: true,
+    availability: "IN_STOCK",
+    giftWrapping: { isAvailable: true, fee: 120 },
+    ratingAverage: 5,
+    ratingCount: 3,
+  },
+  {
     id: "art-standard",
+    plateNumber: "02",
+    filterKey: "paintings",
     name: { en: "Cairo Morning Reflections", ar: "انعكاسات صباح القاهرة" },
     category: { en: "Oil Paintings", ar: "لوحات زيتية" },
+    medium: { en: "Oil on Stretched Canvas", ar: "ألوان زيتية على كانفاس مشدود" },
     description: {
-      en: "Layered oil on linen exploring warm morning light across historic Cairo stone.",
-      ar: "لوحة زيتية متعددة الطبقات تعكس ضوء الصباح الدافئ على العمارة القاهرية.",
+      en: "Layered palette-knife oil painting capturing warm dawn light across limestone facades.",
+      ar: "لوحة زيتية منفذة بسكين الرسم تلتقط إشراقة الفجر الدافئة على الحجر الجيري.",
     },
     dimensions: "80 × 100 cm",
     imageUrl:
@@ -46,11 +79,14 @@ export const PREVIEW_ARTWORKS: PreviewArtwork[] = [
   },
   {
     id: "art-discounted",
+    plateNumber: "03",
+    filterKey: "paintings",
     name: { en: "Terracotta Geometry II", ar: "هندسة الطين المحروق ٢" },
     category: { en: "Modern Abstracts", ar: "تجريد حديث" },
+    medium: { en: "Mineral Pigments & Plaster on Wood", ar: "أصباغ معدنية وجص بارز على لوح خشب" },
     description: {
-      en: "Earth-mineral pigments and textured plaster reliefs on solid wood panel.",
-      ar: "أصباغ معدنية وتكوينات بارزة على لوح خشبي معالج يدوياً.",
+      en: "Architectural earth-mineral composition uniting terracotta warmth, ochre, and deep slate.",
+      ar: "تكوين هندسي من الأصباغ المعدنية يجمع دفء الطين المحروق بالأوكر والكحلي العميق.",
     },
     dimensions: "60 × 90 cm",
     imageUrl: "/images/terracotta-geometry.svg",
@@ -65,11 +101,14 @@ export const PREVIEW_ARTWORKS: PreviewArtwork[] = [
   },
   {
     id: "art-variants",
+    plateNumber: "04",
+    filterKey: "ceramics",
     name: { en: "Glazed Mineral Vessel", ar: "إناء معدني مزجّج يدوياً" },
     category: { en: "Handcrafted Ceramics", ar: "خزف يدوي" },
+    medium: { en: "Wheel-Thrown Stoneware", ar: "خزف حجري مشكّل يدوياً" },
     description: {
-      en: "Wheel-thrown ceramic sculpture available in curated mineral finishes and sizes.",
-      ar: "تحفة خزفية مشكّلة يدوياً متوفرة بألوان ومقاسات مختارة.",
+      en: "Sculptural vessel finished in matte mineral glazes—select size and finish below.",
+      ar: "تحفة خزفية بطلاء معدني مطفأ، اختر اللون والمقاس المناسب لمساحتك.",
     },
     dimensions: "32 × 20 cm",
     imageUrl:
@@ -105,26 +144,14 @@ export const PREVIEW_ARTWORKS: PreviewArtwork[] = [
       },
     ],
   },
-  {
-    id: "art-unique",
-    name: { en: "Nocturnal Nile Gold (1/1)", ar: "ذهب النيل الليلي (قطعة وحيدة)" },
-    category: { en: "Collector Originals", ar: "مقتنيات نادرة" },
-    description: {
-      en: "Singular 24k gold-leaf and Prussian oil original. Once purchased, never reproduced.",
-      ar: "عمل أصلي وحيد بورق الذهب والألوان الزيتية، يتوفر منها نسخة واحدة فقط في العالم.",
-    },
-    dimensions: "100 × 130 cm",
-    imageUrl:
-      "https://images.unsplash.com/photo-1577720580479-7d839d829c73?auto=format&fit=crop&w=900&q=85",
-    price: 5400,
-    finalPrice: 5400,
-    isSinglePiece: true,
-    availability: "IN_STOCK",
-    giftWrapping: { isAvailable: true, fee: 120 },
-    ratingAverage: 5,
-    ratingCount: 3,
-  },
 ];
+
+export const PREVIEW_SHIPPING_GOVERNORATES = [
+  { code: "CAIRO", name: { en: "Cairo", ar: "القاهرة" }, fee: 75 },
+  { code: "GIZA", name: { en: "Giza", ar: "الجيزة" }, fee: 80 },
+  { code: "ALEXANDRIA", name: { en: "Alexandria", ar: "الإسكندرية" }, fee: 95 },
+  { code: "LUXOR", name: { en: "Luxor", ar: "الأقصر" }, fee: 120 },
+] as const;
 
 export const PREVIEW_REVENUE_SERIES = [
   { labelEn: "Jul", labelAr: "يوليو", revenue: 18400, orders: 14 },

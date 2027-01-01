@@ -33,7 +33,7 @@ function RevenueTooltip({ active, payload, label, lang }: CustomTooltipProps) {
   const value = payload[0]?.value ?? 0;
 
   return (
-    <div className="bg-elevated border-line-strong rounded-xl border px-3.5 py-2.5 text-xs shadow-lg">
+    <div className="bg-elevated border-line-strong rounded-[3px] border px-3.5 py-2.5 text-xs shadow-lg">
       <p className="text-ink-muted font-medium">{String(label ?? "")}</p>
       <p className="text-ink tabular-nums-isolate mt-1 text-sm font-bold">
         {formatEgp(value, lang)}
@@ -79,10 +79,10 @@ export function PreviewDashboardSection({ lang }: PreviewDashboardSectionProps) 
 
   return (
     <RevealSection>
-      <div className="bg-surface border-line-subtle shadow-card rounded-3xl border p-5 sm:p-8">
+      <div className="bg-surface border-line-subtle shadow-card rounded-[3px] border p-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-gold text-xs font-semibold tracking-wider uppercase rtl:tracking-normal">
+            <span className="text-gold text-xs font-semibold tracking-[0.16em] uppercase rtl:tracking-normal">
               {isRtl ? "معاينة لوحة تحكم الإدارة" : "Admin Analytics Preview"}
             </span>
             <h2 className="font-display text-ink mt-1 text-2xl font-semibold sm:text-3xl">
@@ -91,7 +91,7 @@ export function PreviewDashboardSection({ lang }: PreviewDashboardSectionProps) 
                 : "Theme-Adaptive Revenue & Operations Insights"}
             </h2>
           </div>
-          <span className="bg-mat text-ink-secondary rounded-full px-3 py-1 text-xs font-medium">
+          <span className="bg-mat border-line-subtle text-ink-secondary rounded-full border px-3 py-1 text-xs font-medium">
             Africa/Cairo
           </span>
         </div>
@@ -103,10 +103,10 @@ export function PreviewDashboardSection({ lang }: PreviewDashboardSectionProps) 
             return (
               <div
                 key={kpi.title}
-                className="bg-canvas border-line-subtle flex items-center gap-3.5 rounded-2xl border p-4"
+                className="bg-canvas border-line-subtle flex items-center gap-3.5 rounded-[3px] border p-4"
               >
                 <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${kpi.accent}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] ${kpi.accent}`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
@@ -121,7 +121,7 @@ export function PreviewDashboardSection({ lang }: PreviewDashboardSectionProps) 
           })}
         </div>
 
-        <div className="border-line-subtle bg-canvas mt-6 min-w-0 rounded-2xl border p-4 sm:p-6">
+        <div className="border-line-subtle bg-canvas mt-6 min-w-0 rounded-[3px] border p-4 sm:p-6">
           <p className="text-ink-secondary mb-4 text-xs font-semibold sm:text-sm">
             {isRtl ? "الإيرادات الشهرية (ج.م)" : "Monthly Paid Revenue (EGP)"}
           </p>

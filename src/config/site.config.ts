@@ -40,7 +40,7 @@ export const siteConfig = {
         priceEgp: 4800,
         dimensions: "90 × 120 cm",
       },
-        {
+      {
         id: "spotlight-2",
         imageUrl: "/images/prussian-dusk.svg",
         title: { en: "Prussian Dusk Study", ar: "دراسة الغسق البروسي" },

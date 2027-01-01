@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { MotionConfig } from "motion/react";
-import { LazyMotion, domAnimation } from "motion/react";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { describe, expect, it } from "vitest";
 
 import { useUiStore } from "../../store/ui.store.js";
@@ -33,13 +32,31 @@ describe("DesignPreviewPage", () => {
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
 
-  it("opens interactive cart drawer when adding an artwork", () => {
+  it("filters exhibition artworks and opens interactive wall-mount lightbox", () => {
     useUiStore.getState().setLanguage("en");
     renderPreview();
 
-    const addButtons = screen.getAllByRole("button", { name: /add to bag/i });
-    fireEvent.click(addButtons[0]!);
+    fireEvent.click(screen.getByRole("button", { name: "Ceramics" }));
+    expect(screen.getByText("Glazed Mineral Vessel")).toBeInTheDocument();
+    expect(screen.queryByText("Cairo Morning Reflections")).not.toBeInTheDocument();
 
-    expect(screen.getByRole("dialog", { name: /shopping bag/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /wall & loupe/i }));
+    expect(screen.getByRole("dialog", { name: /glazed mineral vessel/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /obsidian gallery/i })).toBeInTheDocument();
+  });
+
+  it("opens collector bag drawer and dynamically updates shipping total by governorate", () => {
+    useUiStore.getState().setLanguage("en");
+    renderPreview();
+
+    const acquireButtons = screen.getAllByRole("button", { name: /acquire/i });
+    fireEvent.click(acquireButtons[0]!);
+
+    const dialog = screen.getByRole("dialog", { name: /shopping bag/i });
+    expect(dialog).toBeInTheDocument();
+
+    const select = screen.getByLabelText(/shipping to/i);
+    fireEvent.change(select, { target: { value: "ALEXANDRIA" } });
+    expect(screen.getByText(/shipping \(alexandria\)/i)).toBeInTheDocument();
   });
 });

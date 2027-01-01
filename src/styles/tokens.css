@@ -1,76 +1,76 @@
-/* Eleya's Family Arts – Semantic Dual-Theme Gallery Tokens */
+/* Eleya's Family Arts – Upgraded Travertine & Nocturnal Louvre Tokens */
 
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-canvas: #f6f4ee;
-  --bg-surface: #ffffff;
-  --bg-elevated: #fdfcf9;
-  --bg-mat: #ece8df;
-  --bg-glass: rgba(246, 244, 238, 0.84);
-  --bg-overlay: rgba(21, 36, 45, 0.52);
+  --bg-canvas: #f4f0e8;
+  --bg-surface: #faf8f3;
+  --bg-elevated: #ffffff;
+  --bg-mat: #e7e1d5;
+  --bg-glass: rgba(244, 240, 232, 0.86);
+  --bg-overlay: rgba(19, 32, 41, 0.56);
 
-  --text-primary: #15242d;
-  --text-secondary: #475863;
-  --text-muted: #647480;
-  --text-on-accent: #f9f7f2;
+  --text-primary: #132029;
+  --text-secondary: #465660;
+  --text-muted: #63727c;
+  --text-on-accent: #faf8f3;
 
-  --border-subtle: #e3ded3;
-  --border-strong: #c7c0b2;
+  --border-subtle: #dfd8ca;
+  --border-strong: #bfb6a4;
 
-  --accent-primary: #1d323e;
-  --accent-primary-hover: #14242e;
-  --accent-gold: #b87318;
-  --accent-gold-bg: #fdf4e6;
-  --accent-terracotta: #b85835;
-  --accent-terracotta-bg: #fbeee9;
-  --accent-sage: #3f7363;
-  --accent-sage-bg: #eaf3f0;
+  --accent-primary: #1b303d;
+  --accent-primary-hover: #11212b;
+  --accent-gold: #b97214;
+  --accent-gold-bg: #fdf2e1;
+  --accent-terracotta: #b75330;
+  --accent-terracotta-bg: #fbede7;
+  --accent-sage: #3b6e5e;
+  --accent-sage-bg: #e9f3ef;
 
   --status-error: #b42318;
   --status-error-bg: #fef3f2;
   --status-warning: #b54708;
   --status-warning-bg: #fffaeb;
 
-  --shadow-card: 0 1px 2px rgba(21, 36, 45, 0.04), 0 8px 24px -8px rgba(21, 36, 45, 0.06);
-  --shadow-spotlight: 0 20px 50px -12px rgba(21, 36, 45, 0.14);
+  --shadow-card: 0 2px 6px rgba(19, 32, 41, 0.04), 0 12px 30px -14px rgba(19, 32, 41, 0.08);
+  --shadow-spotlight: 0 28px 64px -16px rgba(19, 32, 41, 0.18);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-canvas: #0d1216;
-  --bg-surface: #141b21;
-  --bg-elevated: #1b242c;
-  --bg-mat: #192128;
-  --bg-glass: rgba(13, 18, 22, 0.84);
-  --bg-overlay: rgba(5, 8, 10, 0.72);
+  --bg-canvas: #0a0e12;
+  --bg-surface: #11171d;
+  --bg-elevated: #182129;
+  --bg-mat: #161e25;
+  --bg-glass: rgba(10, 14, 18, 0.86);
+  --bg-overlay: rgba(4, 6, 8, 0.76);
 
-  --text-primary: #f4f0e6;
-  --text-secondary: #aab4bc;
-  --text-muted: #7e8a94;
-  --text-on-accent: #10161b;
+  --text-primary: #f3efe4;
+  --text-secondary: #a9b3bc;
+  --text-muted: #7d8993;
+  --text-on-accent: #0d1216;
 
-  --border-subtle: #232e37;
-  --border-strong: #364552;
+  --border-subtle: #202b34;
+  --border-strong: #344451;
 
-  --accent-primary: #e4a548;
-  --accent-primary-hover: #eeb662;
-  --accent-gold: #eab45e;
-  --accent-gold-bg: rgba(228, 165, 72, 0.14);
-  --accent-terracotta: #e48462;
-  --accent-terracotta-bg: rgba(228, 132, 98, 0.15);
-  --accent-sage: #74b09d;
-  --accent-sage-bg: rgba(116, 176, 157, 0.14);
+  --accent-primary: #e4a84f;
+  --accent-primary-hover: #eeba6a;
+  --accent-gold: #eab664;
+  --accent-gold-bg: rgba(228, 168, 79, 0.14);
+  --accent-terracotta: #e58766;
+  --accent-terracotta-bg: rgba(229, 135, 102, 0.15);
+  --accent-sage: #75b29f;
+  --accent-sage-bg: rgba(117, 178, 159, 0.14);
 
   --status-error: #f97066;
   --status-error-bg: rgba(249, 112, 102, 0.14);
   --status-warning: #fdb022;
   --status-warning-bg: rgba(253, 176, 34, 0.14);
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.65);
-  --shadow-spotlight: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(228, 165, 72, 0.18);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 36px -14px rgba(0, 0, 0, 0.72);
+  --shadow-spotlight: 0 30px 70px -14px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(228, 168, 79, 0.22);
 }
 
 :root[dir="ltr"] {

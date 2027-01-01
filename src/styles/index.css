@@ -73,7 +73,7 @@
   }
 
   :root[dir="rtl"] body {
-    line-height: 1.7;
+    line-height: 1.72;
   }
 
   :focus-visible {
@@ -88,7 +88,41 @@
   unicode-bidi: isolate;
 }
 
+/* Tactile museum plaster & archival paper grain */
+.gallery-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+[data-theme="dark"] .gallery-grain {
+  opacity: 0.045;
+}
+
+/* Continuous gallery ticker animation */
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gallery-marquee {
+  display: flex;
+  width: max-content;
+  animation: gallery-marquee 34s linear infinite;
+}
+
+.animate-gallery-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-gallery-marquee {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -102,7 +136,7 @@
 @media print {
   body {
     background: #ffffff !important;
-    color: #15242d !important;
+    color: #132029 !important;
   }
 
   .no-print {

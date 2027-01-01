@@ -24,10 +24,10 @@ export function SpotlightTiltCard({
   const pointerX = useMotionValue(50);
   const pointerY = useMotionValue(50);
 
-  const rotateX = useSpring(rotateXRaw, { stiffness: 260, damping: 24 });
-  const rotateY = useSpring(rotateYRaw, { stiffness: 260, damping: 24 });
+  const rotateX = useSpring(rotateXRaw, { stiffness: 240, damping: 24 });
+  const rotateY = useSpring(rotateYRaw, { stiffness: 240, damping: 24 });
 
-  const spotlightBackground = useMotionTemplate`radial-gradient(360px circle at ${pointerX}% ${pointerY}%, rgba(228, 165, 72, 0.16), transparent 65%)`;
+  const spotlightBackground = useMotionTemplate`radial-gradient(420px circle at ${pointerX}% ${pointerY}%, rgba(228, 168, 79, 0.16), transparent 64%)`;
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>): void => {
     if (!active) {
@@ -38,8 +38,8 @@ export function SpotlightTiltCard({
     const relX = (event.clientX - rect.left) / rect.width;
     const relY = (event.clientY - rect.top) / rect.height;
 
-    rotateYRaw.set((relX - 0.5) * 9);
-    rotateXRaw.set((0.5 - relY) * 9);
+    rotateYRaw.set((relX - 0.5) * 7.5);
+    rotateXRaw.set((0.5 - relY) * 7.5);
     pointerX.set(relX * 100);
     pointerY.set(relY * 100);
   };
@@ -52,13 +52,13 @@ export function SpotlightTiltCard({
   };
 
   return (
-    <div {...(active ? { style: { perspective: 1100 } } : {})} className="h-full">
-      <m.div
+    <div {...(active ? { style: { perspective: 1200 } } : {})} className="h-full">
+      <m.article
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         {...(active ? { style: { rotateX, rotateY, transformStyle: "preserve-3d" } } : {})}
         className={cn(
-          "bg-surface border-line-subtle shadow-card hover:shadow-spotlight group relative h-full overflow-hidden rounded-2xl border transition-shadow duration-300",
+          "bg-surface border-line-subtle shadow-card hover:shadow-spotlight group relative h-full overflow-hidden rounded-[3px] border transition-shadow duration-500",
           className,
         )}
       >
@@ -70,7 +70,7 @@ export function SpotlightTiltCard({
           />
         )}
         <div className="relative z-20 flex h-full flex-col">{children}</div>
-      </m.div>
+      </m.article>
     </div>
   );
 }
